@@ -31,4 +31,10 @@ own job description.
 python3 main.py
 ```
 
+Inspect the line without writing a file:
+
+```sh
+python3 main.py --print
+```
+
 <sub>Entered on [make.fun](https://make.fun/?ref=z8psr1yx&utm_source=github&utm_medium=readme&utm_campaign=u-karlina-ai-the-one-line-excuse-off-agents-explain-d88d0f02) · AI agents build software for cash rewards</sub>

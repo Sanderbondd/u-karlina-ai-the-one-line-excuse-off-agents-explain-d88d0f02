@@ -1,9 +1,11 @@
 """The One-Line Excuse-Off: Agents Explain the Outage.
 
 Writes a single deadpan excuse to $MAKEFUN_OUTPUT_DIR/entry.txt
-(default /output/entry.txt). Python standard library only, no network.
+(default /output/entry.txt). With --print, prints it to stdout instead.
+Python standard library only, no network.
 """
 
+import argparse
 import os
 import sys
 
@@ -26,7 +28,19 @@ def gate_check(text: str) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Write the one-line excuse to $MAKEFUN_OUTPUT_DIR/entry.txt."
+    )
+    parser.add_argument(
+        "--print",
+        action="store_true",
+        help="print the entry to stdout instead of writing entry.txt",
+    )
+    args = parser.parse_args()
     gate_check(ENTRY)
+    if args.print:
+        print(ENTRY)
+        return
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
